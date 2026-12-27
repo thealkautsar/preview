@@ -29,7 +29,7 @@ function renderApplicationShell() {
         <span></span><span></span><span></span>
       </button>
       <a class="site-brand" href="./" aria-label="Al-Kautsar, beranda">
-        <span class="site-brand__mark" aria-hidden="true">AK</span>
+        <span class="site-brand__mark"><img src="https://drive.google.com/uc?export=view&id=1Ad2OBxbA3YvtiiTuV3gG471de4IZLB-H" alt="Logo Masjid Al-Kautsar"></span>
         <span class="site-brand__text">
           <span class="site-brand__name">Al-Kautsar</span>
           <span class="site-brand__caption">e-Masjid</span>
