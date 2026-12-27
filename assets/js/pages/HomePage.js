@@ -55,9 +55,6 @@ export async function renderHomePage() {
         '<h1>e-Masjid Al-Kautsar</h1>' +
         '<p>Pusat informasi kegiatan, pengumuman, berita, dan layanan informasi Masjid Al-Kautsar.</p>' +
       '</div>' +
-      '<div class="home-hero__image-wrap">' +
-        '<img class="home-hero__image" src="https://drive.google.com/thumbnail?id=1Ad2OBxbA3YvtiiTuV3gG471de4IZLB-H&sz=w1200" alt="Masjid Al-Kautsar" loading="eager" referrerpolicy="no-referrer">' +
-      '</div>' +
     '</section>' +
     '<div class="home-section-heading"><div><p class="eyebrow">Informasi masjid</p><h2>Informasi Terkini</h2></div>' +
       '<span class="home-update-note">Diperbarui dari Dashboard Admin</span></div>' +
