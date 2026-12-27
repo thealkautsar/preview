@@ -3,9 +3,10 @@ import { renderAdminAssetFormPage } from "../pages/AdminAssetFormPageV2.js";
 import { openLoginDialog } from "../pages/LoginPage.js";
 import { getAdminSession, logoutAdmin } from "../services/AuthService.js";
 import { renderAdminContentDashboard } from "../pages/AdminContentDashboard.js";
+import { renderHomePage } from "../pages/HomePage.js";
 
 const NAV_ITEMS = [
-  { id: "home", label: "Beranda", icon: "⌂", ready: false },
+  { id: "home", label: "Beranda", icon: "⌂", ready: true },
   { id: "agenda", label: "Agenda Kegiatan", icon: "▦", ready: false },
   { id: "news", label: "Berita dan Informasi", icon: "▤", ready: false },
   { id: "inventory", label: "Inventaris Aset", icon: "▧", ready: true },
@@ -64,9 +65,10 @@ function renderApplicationShell() {
   renderSidebarMenu();
   renderHeaderActions();
   if (getAdminSession()) renderAdminContentDashboard();
-  else renderAssetsPage();
+  else renderHomePage();
 
   window.addEventListener("alkautsar:show-admin-dashboard", renderAdminContentDashboard);
+  window.addEventListener("alkautsar:show-home", renderHomePage);
   window.addEventListener("alkautsar:show-inventory", renderAssetsPage);
   window.addEventListener("alkautsar:show-add-asset", () => renderAdminAssetFormPage());
   window.addEventListener("alkautsar:edit-asset", (event) => renderAdminAssetFormPage(event.detail?.assetId));
@@ -108,7 +110,7 @@ function renderHeaderActions() {
     }
     renderHeaderActions();
     renderSidebarMenu();
-    renderAssetsPage();
+    renderHomePage();
   });
 }
 
@@ -158,6 +160,10 @@ function renderSidebarMenu() {
     </button>
   `).join("");
 
+  menu.querySelector('[data-navigation-action="home"]')?.addEventListener("click", () => {
+    closeNavigation();
+    renderHomePage();
+  });
   menu.querySelector('[data-navigation-action="inventory"]')?.addEventListener("click", () => {
     closeNavigation();
     renderAssetsPage();
