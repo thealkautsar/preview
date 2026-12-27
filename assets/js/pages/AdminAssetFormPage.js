@@ -153,12 +153,25 @@ export async function renderAdminAssetFormPage(assetId = null) {
         else await createAdminAsset(payload);
         message.className = "admin-form-message is-success";
         message.textContent = asset ? "Perubahan aset berhasil disimpan." : "Aset berhasil disimpan.";
-        submit.disabled = true;
-        const actions = document.createElement("div");
-        actions.className = "admin-form-success-actions";
-        actions.innerHTML = '<button class="button button--primary" type="button">Kembali ke inventaris</button>';
-        actions.querySelector("button").addEventListener("click", () => window.dispatchEvent(new CustomEvent("alkautsar:show-inventory")));
-        form.after(actions);
+        if (asset) {
+          // Pertahankan perilaku setelah edit: perubahan tersimpan dan kembali ke inventaris.
+          submit.disabled = true;
+        } else {
+          // Setelah aset baru tersimpan, siapkan formulir untuk entri berikutnya.
+          form.reset();
+          syncDateField();
+          submit.disabled = false;
+          submit.textContent = "Simpan aset";
+        }
+
+        // Tampilkan satu tombol kembali, tanpa membuat tombol duplikat setiap kali aset disimpan.
+        if (!content.querySelector(".admin-form-success-actions")) {
+          const actions = document.createElement("div");
+          actions.className = "admin-form-success-actions";
+          actions.innerHTML = '<button class="button button--primary" type="button">Kembali ke inventaris</button>';
+          actions.querySelector("button").addEventListener("click", () => window.dispatchEvent(new CustomEvent("alkautsar:show-inventory")));
+          form.after(actions);
+        }
       } catch (error) {
         message.className = "admin-form-message is-error";
         message.textContent = error.message || "Aset gagal disimpan. Silakan coba kembali.";
