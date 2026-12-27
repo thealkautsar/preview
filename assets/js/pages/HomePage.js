@@ -64,7 +64,9 @@ export async function renderHomePage() {
     if (!root.isConnected || !container.isConnected) return;
     const items = Array.isArray(result) ? result : [];
     const sections = GROUPS.map(([type, label, intro]) => {
-      const groupItems = items.filter(item => item.content_type === type);
+      const groupItems = items.filter(item => item.content_type === type).sort((a, b) =>
+        new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+      );
       if (!groupItems.length) return "";
       return '<section class="home-content-section">' +
         '<div class="home-content-section__heading"><div><h2>' + esc(label) + '</h2><p>' + esc(intro) + '</p></div>' +
