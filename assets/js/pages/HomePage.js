@@ -50,9 +50,14 @@ export async function renderHomePage() {
   root.className = "site-main home-page";
   root.innerHTML =
     '<section class="home-hero">' +
-      '<p class="home-hero__eyebrow">Selamat datang</p>' +
-      '<h1>e-Masjid Al-Kautsar</h1>' +
-      '<p>Pusat informasi kegiatan, pengumuman, berita, dan layanan informasi Masjid Al-Kautsar.</p>' +
+      '<div class="home-hero__content">' +
+        '<p class="home-hero__eyebrow">Selamat datang</p>' +
+        '<h1>e-Masjid Al-Kautsar</h1>' +
+        '<p>Pusat informasi kegiatan, pengumuman, berita, dan layanan informasi Masjid Al-Kautsar.</p>' +
+      '</div>' +
+      '<div class="home-hero__image-wrap">' +
+        '<img class="home-hero__image" src="https://drive.google.com/thumbnail?id=1iRNixyZSPr1U7YQXUvPP-xZ15wIFR5Yx&sz=w1200" alt="Masjid Al-Kautsar" loading="eager" referrerpolicy="no-referrer">' +
+      '</div>' +
     '</section>' +
     '<div class="home-section-heading"><div><p class="eyebrow">Informasi masjid</p><h2>Informasi Terkini</h2></div>' +
       '<span class="home-update-note">Diperbarui dari Dashboard Admin</span></div>' +
