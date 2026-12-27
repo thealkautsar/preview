@@ -7,7 +7,6 @@ import { renderHomePage } from "../pages/HomePage.js";
 
 const NAV_ITEMS = [
   { id: "home", label: "Beranda", icon: "⌂", ready: true },
-  { id: "agenda", label: "Agenda Kegiatan", icon: "▦", ready: false },
   { id: "news", label: "Berita dan Informasi", icon: "▤", ready: false },
   { id: "inventory", label: "Inventaris Aset", icon: "▧", ready: true },
   { id: "finance", label: "Laporan Keuangan", icon: "▥", ready: false },
